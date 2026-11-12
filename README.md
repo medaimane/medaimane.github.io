@@ -25,7 +25,7 @@ The production entry point is `index.html` in the repository root. Deploy this r
 - Build output directory: `.` (the repository root)
 - Root directory: `/`
 
-This is a zero-build static site. It has no dependency installation, package manager, or generated output directory. The repository was renamed from `medaimane.github.io` to `medaimane.com`; canonical URLs, social metadata, structured data, the robots sitemap reference, and sitemap use `https://medaimane.com`.
+This is a zero-build static site. It has no dependency installation, package manager, or generated output directory. Canonical URLs, social metadata, structured data, the robots sitemap reference, and sitemap use `https://medaimane.com`.
 
 Cloudflare Pages serves `404.html` for unknown paths and applies the response headers in `_headers`. Configure `medaimane.com` as a custom domain on the Pages project and point its DNS to that project.
 
