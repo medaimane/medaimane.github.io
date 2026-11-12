@@ -1,6 +1,6 @@
 export const site = {
-  url: "https://medaimane.github.io",
-  email: "",
+  url: "https://medaimane.com",
+  email: "medaimane.skhairi@gmail.com",
   contactUrl: "https://www.linkedin.com/in/med-aimane-skhairi/",
   proof: [
     { value: "8+", label: "Years building software" },
@@ -27,12 +27,71 @@ export const site = {
     { number: "02", title: "Scale", description: "Improve an application's architecture, performance, or engineering process." },
     { number: "03", title: "Partner", description: "Work alongside a founder or product team as a senior engineering partner." },
   ],
-  projects: [],
+  projects: [
+    {
+      category: "Client · Long-term",
+      title: "FluentU — immersive language learning",
+      description: "Three years with FluentU's founder and a small team, building a language-learning app around first-person video and speech recognition.",
+      technologies: ["React Native", "Speech recognition", "Video", "iOS", "Android"],
+      detail: "2,904 hours · 2021 — 2024 · 5.0 client rating",
+    },
+    {
+      category: "Client · In progress",
+      title: "React Native platform, Tamagui + TypeScript",
+      description: "Two years embedded with a US product team, building the UI layer of their React Native apps in Tamagui and TypeScript, alongside a Node backend.",
+      technologies: ["React Native", "Tamagui", "TypeScript", "Node.js"],
+      detail: "2,276 hours · 2024 — present · 5.0 client rating",
+    },
+    {
+      category: "Client · Web",
+      title: "Front-end engineering for Just Salad",
+      description: "Leading key decisions and shipping features on a modern AI and Next.js stack for Just Salad's app.",
+      technologies: ["Next.js", "React", "AI", "Front-end"],
+      detail: "234 hours · 2024 — 2025 · 5.0 client rating",
+    },
+    {
+      category: "Client · Expo",
+      title: "AI-powered social & booking app",
+      description: "A social and booking product built end to end in React Native and Expo, with AI features woven into the core flows.",
+      technologies: ["React Native", "Expo", "AI features"],
+      detail: "Delivered 2026 · 5.0 client rating",
+    },
+    {
+      category: "Client · Education",
+      title: "Remy the Rooster Reads",
+      description: "A children's reading app that teaches four-year-olds letters by tapping through words, with visual rewards to mark progress.",
+      technologies: ["React Native", "iOS", "Animations"],
+      detail: "Shipped 2024 · 5.0 client rating",
+    },
+    {
+      category: "Client · iOS",
+      title: "Birthday import from the iOS Calendar",
+      description: "An EventKit import that filters recurring calendar events for birthdays, normalises them into SQLite, and lists them in a FlatList — shipped to the App Store.",
+      technologies: ["React Native", "EventKit", "SQLite", "iOS"],
+      detail: "Shipped to the App Store · 2025",
+    },
+  ],
+  openSource: [
+    {
+      category: "Open source · 2026",
+      title: "Headroom",
+      description: "A macOS health app for developers, written in native Swift and released under MIT.",
+      technologies: ["Swift", "macOS", "MIT"],
+      url: "https://github.com/medaimane/headroom",
+    },
+    {
+      category: "Open source · Expo module",
+      title: "Watch Connectivity Manager",
+      description: "An Expo module for Apple Watch to iPhone messaging, with a CoreMotion use case for motion tracking.",
+      technologies: ["TypeScript", "Expo Modules", "WatchConnectivity", "CoreMotion"],
+      url: "https://github.com/medaimane/expo-watch-connectivity-manager",
+    },
+  ],
   socials: [
     { name: "LinkedIn", description: "Professional / engineering / product", url: "https://www.linkedin.com/in/med-aimane-skhairi/" },
     { name: "X", description: "Software / product / ideas", url: "https://x.com/med_aimane" },
     { name: "Instagram", description: "Building / remote life / the journey", url: "https://www.instagram.com/medaimane/" },
     { name: "GitHub", description: "Code / experiments / projects", url: "https://github.com/medaimane" },
-    { name: "Upwork", description: "Independent professional profile", url: "https://www.upwork.com/freelancers/~medaimane" },
+    { name: "Upwork", description: "Independent professional profile", url: "https://www.upwork.com/freelancers/~01c656a2efc70cf2e6" },
   ],
 };

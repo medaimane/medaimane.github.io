@@ -1,10 +1,10 @@
-import { site } from "./data.js?v=3";
+import { site } from "./data.js?v=10";
 
 const canonicalUrl = `${site.url.replace(/\/$/, "")}/`;
 document.querySelector('link[rel="canonical"]').href = canonicalUrl;
 document.querySelector('meta[property="og:url"]').content = canonicalUrl;
-document.querySelector('meta[property="og:image"]').content = `${canonicalUrl}og-image.svg`;
-document.querySelector('meta[name="twitter:image"]').content = `${canonicalUrl}og-image.svg`;
+document.querySelector('meta[property="og:image"]').content = `${canonicalUrl}og-image.png`;
+document.querySelector('meta[name="twitter:image"]').content = `${canonicalUrl}og-image.png`;
 const personSchema = document.querySelector('script[type="application/ld+json"]');
 const person = JSON.parse(personSchema.textContent);
 person.url = canonicalUrl;
@@ -26,12 +26,13 @@ const socialMarkup = (item, compact = false) => compact
 render("#social-list", site.socials, (item) => socialMarkup(item));
 render("#footer-social", site.socials, (item) => socialMarkup(item, true));
 
-const projectList = document.querySelector("#project-list");
+const projectMarkup = (project) => `<article class="project-item"><span class="item-number">${project.category}</span><h3>${project.title}</h3><p>${project.description}</p><div class="project-meta">${project.technologies.map((technology) => `<span>${technology}</span>`).join("")}</div><div class="project-foot">${project.detail ? `<span class="project-detail">${project.detail}</span>` : ""}${project.url ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer">View project ↗</a>` : ""}</div></article>`;
+
+render("#project-list", site.projects, projectMarkup);
+render("#open-source-list", site.openSource, projectMarkup);
+
 const workNote = document.querySelector("#work-note");
-if (site.projects.length) {
-  projectList.innerHTML = site.projects.map((project) => `<article class="project-item"><span class="item-number">${project.category}</span><h3>${project.title}</h3><p>${project.description}</p><div class="project-meta">${project.technologies.map((technology) => `<span>${technology}</span>`).join("")}</div>${project.url ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer">View project ↗</a>` : ""}</article>`).join("");
-  workNote.hidden = true;
-}
+if (site.projects.length || site.openSource.length) workNote.hidden = true;
 
 const emailLink = document.querySelector("#email-link");
 if (site.email) {

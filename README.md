@@ -14,14 +14,32 @@ Then open `http://localhost:8000`.
 
 ## Content updates
 
-Edit `src/data.js` to update the proof points, capabilities, principles, engagements, contact details, social profiles, or selected projects. Project entries are intentionally empty until verified project details are available. The contact CTA currently opens the supplied LinkedIn profile; set `site.email` to use a direct email link instead.
+Edit `src/data.js` to update the proof points, capabilities, principles, engagements, contact details, social profiles, or selected projects. Client work lives in `projects` and open-source work in `openSource`; each entry needs `category`, `title`, `description`, `technologies`, plus optional `detail` (the evidence line, e.g. hours and rating) and `url` (renders a "View project" link). When both arrays are non-empty the "case studies are being prepared" note hides automatically. The contact CTA opens a direct email link (`site.email`), with the LinkedIn profile offered as a secondary option in the same section.
 
-The canonical site URL and social metadata currently target `https://medaimane.github.io`. Update those references in `index.html`, `src/data.js`, `robots.txt`, and `sitemap.xml` if the site moves to a custom domain.
+## Cloudflare Pages deployment
 
-## GitHub Pages
+The production entry point is `index.html` in the repository root. Deploy this repository with Cloudflare Pages using these settings:
 
-The workflow in `.github/workflows/pages.yml` publishes the repository root to GitHub Pages whenever `main` is updated. In the repository settings, choose **GitHub Actions** as the Pages build and deployment source. No build secrets or third-party analytics are used.
+- Production branch: `main`
+- Build command: none
+- Build output directory: `.` (the repository root)
+- Root directory: `/`
+
+This is a zero-build static site. It has no dependency installation, package manager, or generated output directory. The repository was renamed from `medaimane.github.io` to `medaimane.com`; canonical URLs, social metadata, structured data, the robots sitemap reference, and sitemap use `https://medaimane.com`.
+
+Cloudflare Pages serves `404.html` for unknown paths and applies the response headers in `_headers`. Configure `medaimane.com` as a custom domain on the Pages project and point its DNS to that project.
 
 ## Visual assets
 
-The hero uses an original CSS illustration rather than a stock or generated portrait. Replace it with an approved portrait by editing the `.hero-art` element in `index.html`; preserve the mobile text-first order and add meaningful alt text. `og-image.svg` and `favicon.svg` are editable, source-native brand assets. Typography uses system fonts, so the page does not wait on a third-party font service.
+The hero uses an original CSS illustration rather than a stock or generated portrait. Replace it with an approved portrait by editing the `.hero-art` element in `index.html`; preserve the mobile text-first order and add meaningful alt text. `og-image.svg` and `favicon.svg` are editable, source-native brand assets.
+
+`og-image.png` (1200×630), `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` and `favicon-32.png` are raster exports of those two SVGs. Social platforms do not render SVG in link previews, so `og:image` must point at the PNG. To regenerate an export, open the source SVG in a browser at the target size and capture it at 1× — no build tooling is required.
+
+## Typography
+
+Headings use **Fraunces** (SIL Open Font License), self-hosted as a variable woff2 at `fonts/fraunces-latin-var.woff2` — latin subset, ~70 KB, preloaded in the document head. Body copy stays on the system sans stack, so only the display face costs a request. `--serif` in `styles.css` controls headings; `--display` still drives the wordmark and the text inside the hero illustration.
+
+Because the OG card is set in Fraunces, opening `og-image.svg` on its own falls back to Georgia. Regenerate `og-image.png` through the site (or any page with the webfont loaded) so the card matches.
+
+`404.html` is the custom not-found page and is intentionally excluded from the sitemap.
+
