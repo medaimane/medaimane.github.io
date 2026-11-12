@@ -16,9 +16,6 @@
 /src/*
   Cache-Control: public, max-age=3600, must-revalidate
 
-/fonts/*
-  Cache-Control: public, max-age=86400, must-revalidate
-
 /*.png
   Cache-Control: public, max-age=86400, must-revalidate
 
